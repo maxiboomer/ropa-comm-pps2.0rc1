@@ -7,3 +7,10 @@ exports/
 *.log
 Roadmap_Implantacao_RoPA*.docx
 .claude/settings.local.json
+
+# Backups locais e artefatos de sessão
+*.bak
+*.bak_*
+*.db.bak*
+mock_kc_codes.db
+.hermes/
