@@ -76,7 +76,7 @@ python ropa.py relatorio     # gerar PDF institucional
 
 ## Normas de referência
 - LGPD — Lei 13.709/2018 (esp. Arts. 7, 11, 37, 46)
-- Regulamentos e portarias internos da Instituição
+- Regulamentos e portarias internos da Organização
 
 ## Como evoluir este projeto
 - Adicionar autenticação de usuário (quem fez cada alteração)

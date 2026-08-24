@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Gerador do Roadmap de Implantação — RoPA-WEB Instituição
+Gerador do Roadmap de Implantação — RoPA-WEB Organização
 Produz o arquivo DOCX institucional completo.
 """
 
@@ -349,7 +349,7 @@ p_inst = doc.add_paragraph()
 p_inst.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p_inst.paragraph_format.space_after = Pt(4)
 add_paragraph_border_bottom(p_inst, color=AZUL_HEX, size=10)
-r_inst = p_inst.add_run("INSTITUIÇÃO")
+r_inst = p_inst.add_run("ORGANIZAÇÃO")
 r_inst.bold = True
 r_inst.font.size = Pt(14)
 r_inst.font.name = "Arial"
@@ -386,7 +386,7 @@ r_s.font.color.rgb = CINZA
 p_desc = doc.add_paragraph()
 p_desc.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p_desc.paragraph_format.space_after = Pt(48)
-r_d = p_desc.add_run("Registro de Atividades de Tratamento na Infraestrutura Instituição")
+r_d = p_desc.add_run("Registro de Atividades de Tratamento na Infraestrutura Organização")
 r_d.italic = True
 r_d.font.size = Pt(11)
 r_d.font.name = "Arial"
@@ -401,7 +401,7 @@ meta_data = [
     ("Versão", "1.0 — Abril/2026"),
     ("Encarregado(a) (DPO)", "Encarregado(a) de Proteção de Dados"),
     ("Unidade Responsável", "Unidade de Proteção de Dados"),
-    ("Classificação", "Uso Interno — Instituição"),
+    ("Classificação", "Uso Interno — Organização"),
 ]
 for i, (label, value) in enumerate(meta_data):
     bg = AZUL_CLARO_HEX if i % 2 == 0 else CINZA_CLARO_HEX
@@ -413,7 +413,7 @@ add_space(doc, 48)
 
 p_norm = doc.add_paragraph()
 p_norm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r_n = p_norm.add_run("Conforme LGPD — Lei 13.709/2018, Art. 37  |  Resolução TSE 23.222/2010")
+r_n = p_norm.add_run("Conforme LGPD — Lei 13.709/2018, Art. 37")
 r_n.italic = True
 r_n.font.size = Pt(9)
 r_n.font.name = "Arial"
@@ -431,13 +431,13 @@ add_heading(doc, "1. Apresentação", level=1)
 
 add_para(doc, (
     "Este documento define o roadmap completo para a implantação do sistema RoPA-WEB na "
-    "infraestrutura do Instituição, compreendendo todas as etapas "
+    "infraestrutura do Organização, compreendendo todas as etapas "
     "técnicas, administrativas e de segurança necessárias para colocar a solução em operação em ambiente "
     "de produção."
 ))
 add_para(doc, (
     "O RoPA-WEB é uma aplicação web desenvolvida em Python/Flask para gestão do Registro de Atividades "
-    "de Tratamento (RoPA) do Instituição, atendendo às exigências do Art. 37 da Lei Geral de Proteção de "
+    "de Tratamento (RoPA) do Organização, atendendo às exigências do Art. 37 da Lei Geral de Proteção de "
     "Dados (LGPD — Lei 13.709/2018). A solução substitui processos manuais em planilhas e documentos "
     "dispersos por um sistema centralizado, auditável e exportável em formatos institucionais (XLSX, PDF, JSON)."
 ))
@@ -445,7 +445,7 @@ add_para(doc, "Este documento é dirigido às seguintes unidades:", bold=True)
 add_bullet(doc, "Unidade de TI — Seção de Tecnologia da Informação (implantação técnica e infraestrutura)")
 add_bullet(doc, "Unidade de Proteção de Dados (gestão e operação do sistema)")
 add_bullet(doc, "SEGINF — Segurança da Informação (análise de riscos e conformidade)")
-add_bullet(doc, "SECAD — Assessoria de Administração (aprovação e recursos)")
+add_bullet(doc, "Unidade de Administração (aprovação e recursos)")
 
 add_space(doc)
 
@@ -460,9 +460,9 @@ add_space(doc)
 
 normas = [
     ("LGPD — Lei 13.709/2018", "Arts. 37 (registro obrigatório), 46 (segurança), 5º II (dados sensíveis), 7º e 11 (bases legais)"),
-    ("Resolução TSE 23.222/2010", "Tabela de temporalidade e destinação de documentos da Justiça Eleitoral"),
-    ("Res. Instituição nº 971/2026", "Regulamento da Secretaria do Instituição e atribuições das unidades"),
-    ("Portaria Instituição nº 302/2025", "Política de Segurança da Informação do Instituição"),
+    ("Normas internas da Organização", "Tabela de temporalidade e destinação de documentos"),
+    ("Res. Organização nº 971/2026", "Regulamento da Organização e atribuições das unidades"),
+    ("Portaria Organização nº 302/2025", "Política de Segurança da Informação da Organização"),
     ("ABNT NBR ISO/IEC 27001", "Sistemas de gestão de segurança da informação — Requisitos"),
     ("IN SGD/ME nº 1/2019", "Disciplina o processo de contratação de TIC na Administração Pública Federal"),
 ]
@@ -508,13 +508,13 @@ for i, (camada, tech, just) in enumerate(stack, 1):
 add_space(doc)
 add_heading(doc, "3.2 Topologia de Rede Proposta", level=2)
 add_para(doc, (
-    "A solução opera integralmente na rede interna do Instituição (Intranet), sem exposição à Internet pública. "
+    "A solução opera integralmente na rede interna do Organização (Intranet), sem exposição à Internet pública. "
     "A arquitetura de três camadas abaixo é a recomendada:"
 ))
 add_space(doc, 4)
 
 topo_lines = [
-    "[ Navegador do Usuário — Rede Interna Instituição ]",
+    "[ Navegador do Usuário — Rede Interna Organização ]",
     "         ↓  HTTPS / TLS 1.3",
     "[ Nginx — Proxy Reverso + TLS Termination + Rate Limiting ]",
     "         ↓  HTTP Unix Socket (loopback)",
@@ -549,7 +549,7 @@ hw = [
     ("CPU",           "2 vCPUs",              "4 vCPUs (suporte a múltiplos workers Gunicorn)"),
     ("RAM",           "2 GB",                 "4 GB (geração de PDF/XLSX simultâneos)"),
     ("Disco",         "20 GB",                "50 GB SSD (logs, banco, exports, backups locais)"),
-    ("S.O.",          "Ubuntu 22.04 LTS",     "Ubuntu 22.04 LTS ou RHEL 9 (padrão Instituição)"),
+    ("S.O.",          "Ubuntu 22.04 LTS",     "Ubuntu 22.04 LTS ou RHEL 9 (padrão Organização)"),
     ("Rede",          "100 Mbps Intranet",    "1 Gbps; IP fixo; FQDN: ropa.intranet.example.org"),
 ]
 t = doc.add_table(rows=len(hw) + 1, cols=3)
@@ -580,7 +580,7 @@ prereqs = [
     "Gunicorn 21+  (instalado via pip no ambiente virtual)",
     "SQLite 3.35+  (incluso no Ubuntu 22.04 LTS)",
     "Git 2.34+  (clone e controle de versão do código-fonte)",
-    "Certbot + Let's Encrypt OU certificado da CA interna Instituição",
+    "Certbot + Let's Encrypt OU certificado da CA interna Organização",
     "Docker 24+ e Docker Compose 2.20+  (opcional — instalação em container)",
     "pip-audit  (auditoria de vulnerabilidades nas dependências Python)",
 ]
@@ -592,8 +592,8 @@ add_heading(doc, "4.2 Contas e Permissões Necessárias", level=2)
 perms = [
     ("Usuário 'ropaapp' (sem shell)", "Unidade de TI / Adm. Linux", "Executar o processo Gunicorn com privilégio mínimo"),
     ("Sudo restrito (Nginx / systemd)", "Unidade de TI", "Reiniciar serviços em atualizações e rollback"),
-    ("Acesso ao GitLab Instituição", "Unidade de TI + LGPD", "Clone, deploy e controle de versão do código"),
-    ("Regra de firewall (porta 443)", "SEGINF / Infra", "Acesso HTTPS pela rede interna do Instituição"),
+    ("Acesso ao GitLab Organização", "Unidade de TI + LGPD", "Clone, deploy e controle de versão do código"),
+    ("Regra de firewall (porta 443)", "SEGINF / Infra", "Acesso HTTPS pela rede interna do Organização"),
     ("Certificado TLS (FQDN interno)", "SEGINF / CA interna", "Comunicação criptografada (HTTPS obrigatório)"),
     ("Acesso ao NAS / storage", "Unidade de TI", "Armazenamento dos backups automáticos diários"),
 ]
@@ -626,7 +626,7 @@ add_phase_block(doc, "0", "Preparação e Planejamento", "Semana 1", AZUL_HEX, [
     "Reunião de kickoff com Unidade de TI, LGPD e SEGINF — definir cronograma e responsáveis",
     "Solicitar provisionamento da VM conforme especificações da seção 3.3",
     "Solicitar abertura de regra de firewall para porta 443 na rede interna",
-    "Criar repositório Git no GitLab Instituição e conceder acessos às equipes",
+    "Criar repositório Git no GitLab Organização e conceder acessos às equipes",
     "Solicitar certificado TLS à CA interna para ropa.intranet.example.org",
     "Elaborar Plano de Comunicação para os usuários-chave (DPO + cadastradores)",
     "Definir política de backup: frequência diária, retenção 30 dias, destino NAS",
@@ -664,25 +664,25 @@ add_space(doc, 12)
 add_phase_block(doc, "3", "Implantação em Produção", "Semanas 5–6", "059669", [
     "Provisionar VM de produção com as mesmas especificações de homologação",
     "Repetir Fases 1 e 2 no ambiente de produção seguindo o runbook documentado",
-    "Configurar backup automático diário: sqlite3 .backup para NAS Instituição",
+    "Configurar backup automático diário: sqlite3 .backup para NAS Organização",
     "Migrar dados validados da homologação para produção (se aplicável)",
     "Executar smoke tests: dashboard, criação de atividade, exportação PDF institucional",
     "Comunicar URL de produção (ropa.intranet.example.org) aos usuários autorizados",
     "Realizar treinamento presencial ou por videoconferência com as unidades cadastradoras",
-    "Registrar sistema RoPA-WEB no inventário de ativos de TI do Instituição",
+    "Registrar sistema RoPA-WEB no inventário de ativos de TI do Organização",
     "Emitir Termo de Aceite de Implantação assinado por LGPD, Unidade de TI e SEGINF",
 ])
 add_space(doc, 12)
 
 add_phase_block(doc, "4", "Operação e Monitoramento Contínuo", "A partir da Semana 7", "D97706", [
-    "Monitorar disponibilidade via ferramenta de monitoramento Instituição (ex: Zabbix/Grafana)",
+    "Monitorar disponibilidade via ferramenta de monitoramento Organização (ex: Zabbix/Grafana)",
     "Revisão mensal do RoPA pela LGPD — meta: 100% das atividades com completude ≥ 80%",
     "Aplicar patches de segurança do SO e dependências Python trimestralmente",
     "Executar restore test de backup semestralmente (validar integridade dos dados)",
     "Avaliar migração de SQLite para PostgreSQL: critério ≥ 500 atividades ou 10+ usuários",
     "Revisar e atualizar RIPD anualmente ou a cada mudança funcional significativa",
     "Revisar acessos e permissões de usuário semestralmente (auditoria de acessos)",
-    "Manter log de auditoria de alterações por mínimo 5 anos — Res. TSE 23.222/2010",
+    "Manter log de auditoria de alterações por mínimo 5 anos — conforme normas internas",
 ])
 
 add_space(doc, 16)
@@ -699,7 +699,7 @@ add_heading(doc, "6.1 Serviço Systemd — ropa.service", level=2)
 add_para(doc, "Criar o arquivo /etc/systemd/system/ropa.service:")
 add_code_block(doc, [
     "[Unit]",
-    "Description=RoPA Instituição — Gunicorn WSGI Server",
+    "Description=RoPA Organização — Gunicorn WSGI Server",
     "After=network.target",
     "",
     "[Service]",
@@ -852,7 +852,7 @@ raci = [
 ]
 t = doc.add_table(rows=len(raci) + 1, cols=5)
 make_header_cell(t.cell(0, 0), "Atividade")
-for j, unidade in enumerate(["Unidade de TI", "LGPD", "SEGINF", "SECAD"], 1):
+for j, unidade in enumerate(["Unidade de TI", "LGPD", "Unidade de Segurança", "Unidade de Administração"], 1):
     make_header_cell(t.cell(0, j), unidade, size=9)
 for i, (ativ, *valores) in enumerate(raci, 1):
     bg = AZUL_CLARO_HEX if i % 2 == 1 else CINZA_CLARO_HEX
@@ -882,7 +882,7 @@ riscos = [
     ("Conflito de versão Python no SO",          "Baixa",  "Médio",    "Usar pyenv ou compilar Python 3.10; isolar ambiente no venv"),
     ("Corrupção do banco SQLite",                "Baixa",  "Alto",     "Backup diário automatizado; restore test semestral; migrar para PostgreSQL a médio prazo"),
     ("Acesso não autorizado ao sistema",         "Média",  "Alto",     "Restringir por firewall à rede interna; implementar autenticação LDAP/SSO"),
-    ("Perda de dados por falha de hardware",     "Baixa",  "Crítico",  "Backup em NAS separado; replicação para storage Instituição"),
+    ("Perda de dados por falha de hardware",     "Baixa",  "Crítico",  "Backup em NAS separado; replicação para storage Organização"),
     ("Resistência à adoção pelos usuários",      "Média",  "Médio",    "Treinamento; suporte da DPO; comunicação sobre obrigatoriedade LGPD Art. 37"),
     ("CVE em dependência Python",                "Média",  "Alto",     "pip-audit trimestral; monitorar CVE databases; política de atualização documentada"),
 ]
@@ -949,7 +949,7 @@ add_heading(doc, "Processos e Governança", level=2)
 for item in [
     "Treinamento realizado com as unidades cadastradoras (lista de presença arquivada no SEI)",
     "URL de produção comunicada aos usuários autorizados",
-    "Sistema registrado no inventário de ativos de TI do Instituição",
+    "Sistema registrado no inventário de ativos de TI do Organização",
     "Runbook de operação e recuperação documentado e entregue à Unidade de TI",
     "Termo de Aceite de Implantação assinado por LGPD, Unidade de TI e SEGINF",
 ]:
@@ -966,7 +966,7 @@ doc.add_page_break()
 add_heading(doc, "11. Aprovação e Assinaturas", level=1)
 add_para(doc, (
     "Este documento é considerado aprovado após coleta das assinaturas das unidades responsáveis. "
-    "O original deve ser arquivado como processo SEI no Instituição."
+    "O original deve ser arquivado como processo SEI no Organização."
 ))
 add_space(doc, 12)
 
@@ -974,7 +974,7 @@ aprovacao = [
     ("Unidade de Proteção de Dados — DPO",     "Encarregado(a) de Proteção de Dados"),
     ("Unidade de TI — Tecnologia da Informação",         ""),
     ("SEGINF — Segurança da Informação",         ""),
-    ("SECAD — Assessoria de Administração",      ""),
+    ("Unidade de Administração",      ""),
 ]
 t = doc.add_table(rows=len(aprovacao) + 1, cols=3)
 make_header_cell(t.cell(0, 0), "Unidade")
@@ -1003,7 +1003,7 @@ p_rod.alignment = WD_ALIGN_PARAGRAPH.CENTER
 add_paragraph_border_top(p_rod, color=AZUL_MEDIO_HEX, size=4)
 p_rod.paragraph_format.space_before = Pt(12)
 r_rod1 = p_rod.add_run(
-    "Instituição  ·  Unidade de Proteção de Dados\n"
+    "Organização  ·  Unidade de Proteção de Dados\n"
 )
 r_rod1.font.size = Pt(9)
 r_rod1.font.name = "Arial"

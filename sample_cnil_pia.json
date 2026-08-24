@@ -48,10 +48,10 @@
     },
     {
       "traitement": {
-        "nom": "Registro de Eleitores Potenciais para Pré-cadastro",
+        "nom": "Cadastro de Cidadãos no Portal de Serviços",
         "finalites": [
-          "Identificação de cidadãos elegíveis para cadastro de eleitor",
-          "Geração de lista de pré-cadastro para polícia eleitoral"
+          "Identificação de cidadãos elegíveis para serviços públicos",
+          "Geração de cadastro de usuários para o portal institucional"
         ]
       },
       "fondement_legal": {
@@ -59,9 +59,9 @@
       },
       "personnes": {
         "categories": [
-          "Cidadãos com documentação incompleta",
+          "Cidadãos usuários dos serviços",
           "Nacionais brasileiros",
-          "Estrangeiros naturalizados"
+          "Estrangeiros residentes"
         ]
       },
       "donnees": {
@@ -75,24 +75,24 @@
         "sensibles": false
       },
       "destinataires": [
-        "Polícia Federal (validação de identidade)",
-        "Sistemas eleitorais estaduais",
-        "Cartórios eleitorais"
+        "Órgão de identificação civil (validação de identidade)",
+        "Sistemas estaduais de atendimento",
+        "Unidades de atendimento presencial"
       ],
       "transferts_intl": {
         "pays": []
       },
       "duree_conservation": "3 anos após conclusão do cadastro ou negativa",
       "mesures_securite": [
-        "Segregação de dados por estado",
+        "Segregação de dados por unidade",
         "Mascaramento de CPF em listagens",
         "Acesso limitado a usuários nomeados",
         "Validação de integridade de dados"
       ],
       "responsable": {
-        "nom": "SECJUD - Secretaria Judiciária e de Gestão da Informação"
+        "nom": "Unidade de Atendimento ao Cidadão"
       },
-      "description": "Integração com base nacional de eleitores. Processo de pré-cadastro automatizado com validação contra registros do Poder Executivo."
+      "description": "Integração com base nacional de identificação. Processo de cadastro automatizado com validação contra registros oficiais."
     },
     {
       "traitement": {
@@ -138,7 +138,7 @@
         "Notificação visual de monitoramento"
       ],
       "responsable": {
-        "nom": "ASSEG - Seção de Infraestrutura e Segurança"
+        "nom": "Unidade de Infraestrutura e Segurança"
       },
       "description": "Sistema CFTV composto por 47 câmeras distribuídas nas dependências. Biometria facial é incidental à captura de vídeo. Dado sensível conforme Art. 5º, II LGPD."
     }
