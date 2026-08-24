@@ -286,6 +286,17 @@ def logout():
 
 def register_mock_keycloak(app, base_url="http://localhost:5000"):
     global ISSUER
+    from flask import request
+    
+    # Detectar issuer dinamicamente a cada request
+    @app.before_request
+    def _detect_issuer():
+        global ISSUER
+        if request and hasattr(request, 'scheme') and hasattr(request, 'host'):
+            scheme = request.scheme if request.scheme else 'https'
+            host = request.host if request.host else base_url.split('://')[-1]
+            ISSUER = f"{scheme}://{host}/mock-kc/realms/ropa"
+
     ISSUER = f"{base_url}/mock-kc/realms/ropa"
     _init_codes_db()
     app.register_blueprint(kc)
