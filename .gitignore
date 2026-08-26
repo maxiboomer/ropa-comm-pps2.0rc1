@@ -7,3 +7,13 @@ exports/
 *.log
 Roadmap_Implantacao_RoPA*.docx
 .claude/settings.local.json
+
+# Config local com segredos (use start_ropa.sh.example como modelo)
+start_ropa.sh
+
+# Backups locais e artefatos de sessão
+*.bak
+*.bak_*
+*.db.bak*
+mock_kc_codes.db
+.hermes/

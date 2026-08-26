@@ -1,0 +1,20 @@
+#!/bin/bash
+# Start do RoPA — modelo. Copie para start_ropa.sh e ajuste os valores.
+# NÃO commitar start_ropa.sh (contém segredo real; está no .gitignore).
+#
+# Gere a secret key com:
+#   python3 -c "import secrets; print(secrets.token_hex(32))"
+
+export KEYCLOAK_MOCK=1
+export ROPA_BASE_URL="https://seu-dominio.example.org"
+export ROPA_MOCK_INTERNAL_URL="http://127.0.0.1:5000"
+export FLASK_SECRET_KEY="troque-por-um-segredo-gerado"
+
+cd /opt/ropa-comm
+exec /opt/ropa-comm/.venv/bin/gunicorn app:app \
+  --bind 127.0.0.1:5000 \
+  --workers 2 \
+  --chdir /opt/ropa-comm \
+  --pid /tmp/ropa.pid \
+  --access-logfile /var/log/ropa-access.log \
+  --error-logfile /var/log/ropa-error.log
